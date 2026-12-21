@@ -998,8 +998,9 @@ def mins(p):
     return max(2, round(len(re.sub(r'<[^>]+>', ' ', p['body']).split()) / 200))
 
 
-def pcard(p, h='h2', lazy=True, cls=''):
-    return f'''<article class="pcard {cls}"><div class="pcard__img">{img(post_cover(p), '', '(max-width:700px) 92vw, 400px', lazy=lazy)}</div>
+def pcard(p, h='h2', lazy=True, cls='', prio=False):
+    sizes = '(max-width:900px) 92vw, 680px' if prio else '(max-width:700px) 92vw, 400px'
+    return f'''<article class="pcard {cls}"><div class="pcard__img">{img(post_cover(p), '', sizes, lazy=lazy, prio=prio)}</div>
 <div class="pcard__body"><p class="pcard__meta"><time datetime="{p['published']}">{fecha(p['published'])}</time> · {mins(p)} min</p><{h}><a href="{L(p['slug'] + '/')}">{esc(p['h1'])}</a></{h}><p>{esc(excerpt(p))}</p></div></article>'''
 
 
@@ -1010,7 +1011,7 @@ def build_blog():
     first, rest = POSTS[0], POSTS[1:]
     body = f'''{phero('Blog de <span>viajes fin de carrera</span>', 'Guías, consejos y experiencias para preparar el mejor viaje de vuestra vida.', cr, cls='phero--azul')}
 <section class="sec blog"><div class="wrap">
- {pcard(first, lazy=False, cls='pcard--top')}
+ {pcard(first, lazy=False, cls='pcard--top', prio=True)}
  <div class="posts">{''.join(pcard(p) for p in rest)}</div>
 </div></section>
 {cta()}'''
