@@ -1,0 +1,75 @@
+# DESIGN.md · Only University (rediseño)
+
+Dirección: **festiva y con energía**. Es la web de "el mejor viaje de tu vida" para universitarios de 21–24 años:
+fotos grandes de grupo, titulares a rotulador, pegatinas de precio, cinta de destinos en movimiento.
+Siempre con los colores de marca (azul, naranja, blanco) y sin perder claridad: precio, qué incluye y cómo reservar
+tienen que entenderse en segundos.
+
+> La dirección no se ha comparado con webs reales (UXKIN no estaba conectado). Se basa en la marca actual
+> (colores, tipografías y dibujos de onlyuniversity.es) y en las reglas de abajo.
+
+## Color
+
+| Token | Valor | Uso |
+|---|---|---|
+| `--azul` | `#2AB8EA` | Azul de marca. Fondos de sección, pegatinas, subrayados, iconos. **Nunca texto pequeño sobre blanco** (2,3:1). |
+| `--azul-t` | `#0A6A91` | Azul para texto y enlaces sobre blanco o crema (5,7:1). |
+| `--azul-claro` | `#E6F6FD` | Fondo suave de secciones alternas y chips. |
+| `--naranja` | `#F99914` | Naranja de marca: **acción principal** (botones), precios en pegatina, cinta de destinos. Siempre con texto `--tinta` encima (7,7:1). |
+| `--naranja-t` | `#A85300` | Naranja para texto sobre blanco o crema (5,1:1), solo acentos cortos. |
+| `--tinta` | `#0B1E33` | Texto principal y secciones oscuras (pie, banda de cifras). Sobre azul 7,3:1, sobre naranja 7,7:1. |
+| `--gris` | `#4A5A6C` | Texto secundario (7:1). |
+| `--crema` | `#FFF8EC` | Fondo cálido alterno ("arena"). |
+| `--blanco` | `#FFFFFF` | Fondo base. |
+| `--wa` | `#25D366` | Solo WhatsApp, con texto `--tinta`. |
+| `--ok` / `--error` | `#1F7A4D` / `#C0392B` | Validación del formulario. |
+
+Reglas: texto blanco solo sobre `--tinta` o sobre fotos oscurecidas; sobre azul o naranja el texto es `--tinta`.
+Sin degradados morados ni efectos cristal. Sin modo oscuro (la marca es luminosa).
+
+## Tipografía
+
+- **Display:** Permanent Marker (la "letra Only University" de la web actual). Titulares H1–H2, precios, cifras, pegatinas. Nunca en párrafos.
+- **Texto:** Poppins 400 / 600 / 700.
+
+| Paso | Tamaño | Interlineado | Uso |
+|---|---|---|---|
+| `--t-hero` | clamp(2.8rem, 1.6rem + 6vw, 6.2rem) | 0.95 | H1 de portada y destinos |
+| `--t-1` | clamp(2.2rem, 1.4rem + 3.6vw, 4rem) | 1.02 | H1 de páginas interiores |
+| `--t-2` | clamp(1.9rem, 1.3rem + 2.4vw, 3.1rem) | 1.08 | H2 de sección |
+| `--t-3` | 1.3rem | 1.3 | H3 (Poppins 700) |
+| `--t-lead` | 1.15rem | 1.6 | Entradillas |
+| `--t-base` | 1rem (16px) | 1.65 | Párrafos (máx. 68 caracteres) |
+| `--t-small` | .875rem | 1.5 | Etiquetas, notas |
+
+## Espacio y medidas
+
+Escala de 8: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 px (`--s-1` … `--s-10`).
+Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px; texto largo 720 px.
+
+## Forma y profundidad
+
+- Radios: `--r-s` 10px (inputs, chips), `--r-m` 18px (tarjetas), `--r-l` 28px (fotos grandes), `999px` botones y pegatinas.
+- Una sombra: `--sombra` = 0 14px 34px -14px rgba(11,30,51,.35). Las tarjetas de destino suben 6px al pasar el ratón.
+- Inclinaciones de "pegatina": −3°, 2°, −6° (precios, polaroids, sello). Con `prefers-reduced-motion` se mantienen pero no se animan.
+
+## Componentes
+
+- **Botones:** primario (naranja + tinta), secundario (contorno tinta, o blanco sobre fotos), WhatsApp (verde + tinta). Altura mínima 48px, texto Poppins 700. Hover: sube 2px y sombra; foco: anillo de 3px `--azul-t` con 3px de separación; deshabilitado: 45 % opacidad.
+- **Enlaces:** `--azul-t` subrayado al pasar el ratón; en texto largo, siempre subrayados.
+- **Inputs:** borde 2px `#C9D3DD`, radio `--r-s`, foco `--azul-t`, error `--error` con mensaje debajo.
+- **Tarjeta de destino:** foto vertical a sangre, nombre a rotulador, pegatina naranja "desde X €" inclinada, chips de etiqueta.
+- **Pegatina / sello:** círculo o píldora inclinada; el sello "el mejor viaje de tu vida" gira lento en la portada.
+- **Cinta de destinos:** banda naranja inclinada −2° con los destinos desplazándose (se para con movimiento reducido).
+- **FAQ:** `<details>` con "+" que gira; respuestas cortas.
+- **Navegación:** barra blanca fija que se compacta al hacer scroll; menú de destinos con precio; en móvil, panel a pantalla completa.
+- **WhatsApp fijo:** botón verde abajo a la derecha con mensaje preparado según la página (destino, blog, general).
+- **Barra de reserva móvil:** en fichas de destino, barra inferior con "desde X €" + "Pedir presupuesto".
+- **Pie:** fondo `--tinta`, trazo de pincel azul, contacto, destinos y legales.
+
+## Imágenes e iconos
+
+- Fotos reales de los viajes (WebP optimizado, 600/1000/1400/1920 px). Fotos grandes a sangre, collages tipo polaroid con marco blanco e inclinación.
+- Dibujos de la marca (mundo, avión, flecha, pinceles, sello) como acentos, nunca como relleno.
+- Iconos: SVG de trazo 2px, redondeados, en línea (sin emoji).
+- Vídeo de portada con póster; versión vertical en móvil.

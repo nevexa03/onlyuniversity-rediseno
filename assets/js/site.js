@@ -1,0 +1,225 @@
+/* Only University · rediseño. Sin dependencias. */
+(function () {
+  'use strict';
+  var d = document, w = window, root = d.documentElement;
+  root.classList.add('js');
+  var quieto = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (s, c) { return (c || d).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || d).querySelectorAll(s)); };
+
+  /* ---------- cabecera: sólida y compacta al hacer scroll */
+  var hdr = $('#hdr');
+  function onScroll() {
+    var y = w.scrollY;
+    hdr.classList.toggle('is-solid', y > 40);
+    hdr.classList.toggle('is-mini', y > 160);
+  }
+  onScroll();
+  w.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ---------- menú */
+  var burger = $('.burger'), nav = $('#nav');
+  function cerrarMenu() {
+    nav.classList.remove('is-open'); burger.setAttribute('aria-expanded', 'false');
+    burger.setAttribute('aria-label', 'Abrir menú'); d.body.classList.remove('menu-abierto');
+  }
+  burger.addEventListener('click', function () {
+    var abrir = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', abrir); burger.setAttribute('aria-expanded', String(abrir));
+    burger.setAttribute('aria-label', abrir ? 'Cerrar menú' : 'Abrir menú'); d.body.classList.toggle('menu-abierto', abrir);
+  });
+  var items = $$('.nav__item');
+  function cerrarSubs(salvo) {
+    items.forEach(function (it) {
+      if (it === salvo) return;
+      it.classList.remove('is-open');
+      var b = $('.nav__btn', it); if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  items.forEach(function (it) {
+    var b = $('.nav__btn', it); if (!b) return;
+    b.addEventListener('click', function () {
+      var abrir = !it.classList.contains('is-open');
+      cerrarSubs(it); it.classList.toggle('is-open', abrir); b.setAttribute('aria-expanded', String(abrir));
+    });
+    var hover = w.matchMedia('(hover: hover) and (min-width: 1021px)');
+    it.addEventListener('mouseenter', function () { if (hover.matches) { cerrarSubs(it); it.classList.add('is-open'); b.setAttribute('aria-expanded', 'true'); } });
+    it.addEventListener('mouseleave', function () { if (hover.matches) { it.classList.remove('is-open'); b.setAttribute('aria-expanded', 'false'); } });
+  });
+  d.addEventListener('click', function (e) { if (!e.target.closest('.nav__item')) cerrarSubs(); });
+  d.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var abierto = $('.nav__item.is-open');
+    if (abierto) { cerrarSubs(); $('.nav__btn', abierto).focus(); }
+    else if (nav.classList.contains('is-open')) { cerrarMenu(); burger.focus(); }
+  });
+  $$('#nav a').forEach(function (a) { a.addEventListener('click', cerrarMenu); });
+
+  /* ---------- vídeo de portada: se carga después de la página */
+  var video = $('.hero__media video'), pausa = $('.hero__pausa');
+  if (video && !quieto && !(navigator.connection && navigator.connection.saveData)) {
+    w.addEventListener('load', function () {
+      setTimeout(function () {
+        var movil = w.matchMedia('(max-width: 700px)').matches;
+        video.src = movil ? video.dataset.srcMovil : video.dataset.src;
+        video.addEventListener('playing', function () { video.classList.add('is-on'); pausa.hidden = false; }, { once: true });
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+      }, 400);
+    });
+    pausa.addEventListener('click', function () {
+      if (video.paused) { video.play(); pausa.classList.remove('is-paused'); pausa.setAttribute('aria-label', 'Pausar el vídeo'); }
+      else { video.pause(); pausa.classList.add('is-paused'); pausa.setAttribute('aria-label', 'Reproducir el vídeo'); }
+    });
+  }
+
+  /* ---------- filtro de destinos */
+  $$('.chips').forEach(function (grupo) {
+    var lista = $(grupo.dataset.filtra); if (!lista) return;
+    grupo.addEventListener('click', function (e) {
+      var b = e.target.closest('.chip'); if (!b) return;
+      var r = b.dataset.region;
+      $$('.chip', grupo).forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); });
+      $$('.dcard', lista).forEach(function (c) { c.hidden = r !== 'todos' && c.dataset.region.split(' ').indexOf(r) < 0; });
+      lista.classList.toggle('is-filtrado', r !== 'todos');
+    });
+  });
+
+  /* ---------- carriles con flechas */
+  $$('[data-rail]').forEach(function (rail) {
+    var t = $('.rail__track', rail), bs = $$('.rail__btn', rail);
+    function estado() {
+      bs[0].disabled = t.scrollLeft < 8;
+      bs[1].disabled = t.scrollLeft + t.clientWidth > t.scrollWidth - 8;
+    }
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        t.scrollBy({ left: Number(b.dataset.dir) * Math.max(t.clientWidth * 0.8, 280), behavior: quieto ? 'auto' : 'smooth' });
+      });
+    });
+    t.addEventListener('scroll', estado, { passive: true }); w.addEventListener('resize', estado); estado();
+  });
+
+  /* ---------- leer más (reseñas y excursiones) */
+  d.addEventListener('click', function (e) {
+    var b = e.target.closest('.review__more, .exc__mas'); if (!b) return;
+    var card = b.closest('.review, .exc'), abierto = card.classList.toggle('is-open');
+    b.setAttribute('aria-expanded', String(abierto));
+    b.textContent = abierto ? 'Leer menos' : (b.classList.contains('exc__mas') ? 'Leer más' : 'Leer entera');
+  });
+  function sobra() {
+    $$('.review__text, .exc__txt p').forEach(function (p) {
+      var card = p.closest('.review, .exc'); if (card.classList.contains('is-open')) return;
+      var b = $('.review__more, .exc__mas', card);
+      if (b) b.hidden = p.scrollHeight <= p.clientHeight + 2;
+    });
+  }
+  w.addEventListener('load', sobra); w.addEventListener('resize', sobra);
+
+  /* ---------- galería + foto ampliada */
+  var gal = $('[data-gal]'), lb = $('#lb');
+  var mas = $('.gal__mas');
+  if (mas) mas.addEventListener('click', function () { gal.classList.add('is-todas'); mas.parentNode.remove(); var f = $('.gal__extra button', gal); if (f) f.focus(); });
+  if (gal && lb && lb.showModal) {
+    var fotos = $$('button', gal), i = 0, lbImg = $('.lb__img', lb), cuenta = $('.lb__count', lb), vuelta = null;
+    var ver = function (n) {
+      i = (n + fotos.length) % fotos.length;
+      var im = $('img', fotos[i]);
+      lbImg.src = fotos[i].dataset.full; lbImg.alt = im.alt;
+      cuenta.textContent = (i + 1) + ' / ' + fotos.length;
+    };
+    fotos.forEach(function (b, n) { b.addEventListener('click', function () { vuelta = b; gal.classList.add('is-todas'); ver(n); lb.showModal(); }); });
+    $('.lb__close', lb).addEventListener('click', function () { lb.close(); });
+    $('.lb__prev', lb).addEventListener('click', function () { ver(i - 1); });
+    $('.lb__next', lb).addEventListener('click', function () { ver(i + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') ver(i - 1); if (e.key === 'ArrowRight') ver(i + 1); });
+    lb.addEventListener('close', function () { if (vuelta) vuelta.focus(); });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) ver(i + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
+
+  /* ---------- submenú de la ficha: marca la sección visible */
+  var sub = $('.subnav');
+  if (sub && 'IntersectionObserver' in w) {
+    var enlaces = $$('a', sub), secs = enlaces.map(function (a) { return $(a.getAttribute('href')); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        enlaces.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + e.target.id;
+          a.classList.toggle('is-here', on);
+          if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  }
+
+  /* ---------- barra de reserva en móvil (fichas) */
+  var barra = $('.reserva-movil'), dhero = $('.dhero');
+  if (barra && dhero && 'IntersectionObserver' in w) {
+    new IntersectionObserver(function (es) { barra.classList.toggle('is-on', !es[0].isIntersecting); }).observe(dhero);
+  }
+
+  /* ---------- WhatsApp fijo: saluda una vez */
+  var waf = $('.wa-fijo');
+  if (waf && !quieto) setTimeout(function () { waf.classList.add('is-saluda'); setTimeout(function () { waf.classList.remove('is-saluda'); }, 4000); }, 6000);
+
+  /* ---------- aparición al hacer scroll */
+  if ('IntersectionObserver' in w && !quieto) {
+    var rv = $$('.shead, .dcard, .ventaja, .paso, .polas, .rail--tira, .review, .faq__q, .ibox, .exc, .datos li, .ogc, .idea, .hito, .pcard, .pago, .cifras p');
+    var vio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); vio.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < w.innerHeight && r.bottom > 0) return;   // lo que ya se ve no se anima
+      el.classList.add('rv'); vio.observe(el);
+    });
+  }
+
+  /* ---------- formulario de presupuesto */
+  var form = $('#presupuesto');
+  if (form) {
+    var q = new URLSearchParams(location.search), sel = $('#f-destino', form);
+    if (q.get('destino')) { var o = $('option[data-slug="' + q.get('destino') + '"]', sel); if (o) o.selected = true; }
+    if (q.get('open') === 'si') { var si = $('input[name="open_groups"][value="Sí"]', form); if (si) si.checked = true; }
+    var estado = $('.form__estado', form);
+    var msgs = { nombre: 'Escribe tu nombre.', email: 'Escribe un email válido.', movil: 'Escribe un móvil de contacto válido.', destino: 'Elige un destino.', privacidad: 'Tienes que aceptar la política de privacidad.', consentimiento: 'Necesitamos tu autorización para contestarte.' };
+    var validar = function (el) {
+      var f = el.closest('.field'), e = $('#' + el.id + '-e');
+      var ok = el.checkValidity();
+      if (el.name === 'movil' && el.value) ok = /^[+\d][\d\s-]{8,}$/.test(el.value.trim());
+      if (f) f.classList.toggle('is-error', !ok);
+      el.setAttribute('aria-invalid', String(!ok));
+      if (e) { e.textContent = ok ? '' : msgs[el.name]; if (!ok) el.setAttribute('aria-describedby', e.id); }
+      return ok;
+    };
+    var req = $$('[required]', form);
+    // los errores se quitan al corregir; al salir de un campo solo se marca si lo escrito no vale (un campo vacío se avisa al enviar)
+    req.forEach(function (el) {
+      var marcado = function () { return el.getAttribute('aria-invalid') === 'true'; };
+      el.addEventListener(el.type === 'checkbox' || el.tagName === 'SELECT' ? 'change' : 'input', function () { if (marcado()) validar(el); });
+      if (el.type !== 'checkbox' && el.tagName !== 'SELECT') el.addEventListener('blur', function () { if (el.value) validar(el); });
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var malos = req.filter(function (el) { return !validar(el); });
+      estado.className = 'form__estado';
+      if (malos.length) { estado.textContent = 'Revisa los campos marcados.'; estado.classList.add('is-error'); malos[0].focus(); return; }
+      var fin = form.dataset.endpoint;
+      if (!fin) {
+        estado.textContent = 'Formulario de prueba: en la maqueta no se envía. Al publicar la web llegará al correo de Only University.';
+        estado.classList.add('is-ok'); return;
+      }
+      var btn = $('button[type=submit]', form); btn.disabled = true; estado.textContent = 'Enviando…';
+      fetch(fin, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); location.href = form.dataset.gracias; })
+        .catch(function () {
+          btn.disabled = false; estado.classList.add('is-error');
+          estado.textContent = 'No se ha podido enviar. Inténtalo de nuevo o escríbenos por WhatsApp al 691 395 742.';
+        });
+    });
+  }
+})();
