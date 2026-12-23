@@ -212,7 +212,7 @@ def footer(wa_msg):
    <p class="ftr__note">Atendemos a grupos de todas las universidades de España.</p>
   </div>
  </div>
- <div class="wrap ftr__gigante"><img src="{L('assets/img/logo-only-university-rotulo.svg')}" width="629" height="269" alt="Only University" loading="lazy" decoding="async"></div>
+ <div class="wrap ftr__gigante"><img src="{L('assets/img/logo-only-university-rotulo-recto.svg')}" width="635" height="228" alt="Only University" loading="lazy" decoding="async"></div>
  <div class="ftr__bottom"><div class="wrap">
   <span>© {YEAR} Only University · {S['company']} · Agencia de viajes con licencia {S['licence']}</span>
   <span class="ftr__legal"><a href="{L('aviso-legal/')}">Aviso legal</a><a href="{L('politica-privacidad/')}">Privacidad</a><a href="{L('politica-de-cookies/')}">Cookies</a></span>
@@ -1110,7 +1110,7 @@ def write():
 
 
 def limpiar():
-    keep = USED | {'logo-only-university.webp', 'logo-only-university-rotulo.svg'}
+    keep = USED | {'logo-only-university.webp', 'logo-only-university-rotulo.svg', 'logo-only-university-rotulo-recto.svg'}
     d = os.path.join(ROOT, 'assets', 'img')
     gone = [f for f in os.listdir(d) if f.endswith('.webp') and f not in keep]
     for f in gone:

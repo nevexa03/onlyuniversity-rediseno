@@ -69,7 +69,8 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - **WhatsApp fijo:** botón verde abajo a la derecha con mensaje preparado según la página (destino, blog, general).
 - **Barra de reserva móvil:** en fichas de destino, barra inferior con "desde X €" + "Pedir presupuesto".
 - **Logo:** rótulo vectorial `assets/img/logo-only-university-rotulo.svg` (sin círculo, con su contorno blanco). En la cabecera va sobre un círculo azul cortado por la esquina superior izquierda, con borde blanco, como en los carteles de la marca; se reduce al bajar y en móvil.
-- **Pie:** fondo `--azul` con texto `--tinta`; contacto, destinos y legales. Cierra con el rótulo gigante a todo el ancho, inclinado −2°.
+- **Pie:** fondo `--azul` con texto `--tinta`; contacto, destinos y legales. Cierra con el rótulo gigante recto (`logo-only-university-rotulo-recto.svg`) a todo el ancho.
+- **Cabecera:** transparente sobre el vídeo o la foto de portada; en cuanto es sólida (al bajar o en páginas sin foto) es `--azul` con texto `--tinta`.
 
 ## Imágenes e iconos
 
