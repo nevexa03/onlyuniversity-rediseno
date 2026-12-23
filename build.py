@@ -163,7 +163,7 @@ def header(cur):
     return f'''<a class="skip" href="#main">Saltar al contenido</a>
 <header class="hdr" id="hdr">
  <div class="hdr__in">
-  <a class="hdr__logo" href="{L()}" aria-label="Only University, ir al inicio">{ui('logo-only-university', 'Only University', 116, lazy=False)}</a>
+  <a class="hdr__logo" href="{L()}" aria-label="Only University, ir al inicio"><img src="{L('assets/img/logo-only-university-rotulo.svg')}" width="205" height="88" alt="Only University"></a>
   <nav class="nav" id="nav" aria-label="Principal">
    <ul class="nav__list">
     <li class="nav__item"><button class="nav__btn" type="button" aria-expanded="false" aria-controls="sub-dest"{' data-here' if in_dest else ''}>Destinos {ico('down')}</button>
@@ -193,7 +193,6 @@ def footer(wa_msg):
  </div>
  <div class="wrap ftr__grid">
   <div class="ftr__brand">
-   {ui('logo-only-university', 'Only University', 132)}
    <p>Agencia de viajes de fin de carrera para universitarios. Nacimos en 2015 en el Parque Científico de la Universidad Miguel Hernández de Elche.</p>
    <div class="social">
     <a href="{S['instagram']}" target="_blank" rel="noopener" aria-label="Instagram de Only University">{ico('ig')}</a>
@@ -213,6 +212,7 @@ def footer(wa_msg):
    <p class="ftr__note">Atendemos a grupos de todas las universidades de España.</p>
   </div>
  </div>
+ <div class="wrap ftr__gigante"><img src="{L('assets/img/logo-only-university-rotulo.svg')}" width="629" height="269" alt="Only University" loading="lazy" decoding="async"></div>
  <div class="ftr__bottom"><div class="wrap">
   <span>© {YEAR} Only University · {S['company']} · Agencia de viajes con licencia {S['licence']}</span>
   <span class="ftr__legal"><a href="{L('aviso-legal/')}">Aviso legal</a><a href="{L('politica-privacidad/')}">Privacidad</a><a href="{L('politica-de-cookies/')}">Cookies</a></span>
@@ -1110,7 +1110,7 @@ def write():
 
 
 def limpiar():
-    keep = USED | {'logo-only-university.webp'}
+    keep = USED | {'logo-only-university.webp', 'logo-only-university-rotulo.svg'}
     d = os.path.join(ROOT, 'assets', 'img')
     gone = [f for f in os.listdir(d) if f.endswith('.webp') and f not in keep]
     for f in gone:
