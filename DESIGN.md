@@ -17,6 +17,7 @@ tienen que entenderse en segundos.
 | `--azul-claro` | `#E6F6FD` | Fondo suave de secciones alternas y chips. |
 | `--naranja` | `#F99914` | Naranja de marca: **acción principal** (botones), precios en pegatina, cinta de destinos. Siempre con texto `--tinta` encima (7,7:1). |
 | `--naranja-t` | `#A85300` | Naranja para texto sobre blanco o crema (5,1:1), solo acentos cortos. |
+| `--naranja-g` | `#D57200` | Naranja para **titulares grandes** sobre blanco o crema (3,4:1 y 3,2:1): palabras destacadas de los títulos, títulos de excursiones y Open Groups, subtítulos del blog. Nunca en texto pequeño. |
 | `--tinta` | `#0B1E33` | Texto principal y botones oscuros. No se usa como fondo de sección (las secciones de color van en azul de marca). Sobre azul 7,3:1, sobre naranja 7,7:1. |
 | `--gris` | `#4A5A6C` | Texto secundario (7:1). |
 | `--crema` | `#FFF8EC` | Fondo cálido alterno ("arena"). |
@@ -25,6 +26,8 @@ tienen que entenderse en segundos.
 | `--ok` / `--error` | `#1F7A4D` / `#C0392B` | Validación del formulario. |
 
 Reglas: texto blanco solo sobre `--tinta` o sobre fotos oscurecidas; sobre azul o naranja el texto es `--tinta`.
+
+Naranja en textos: las palabras destacadas de cada título van en `--naranja-g` sobre fondo claro y en etiqueta naranja (fondo `--naranja`, texto `--tinta`) sobre azul. Las etiquetas pequeñas sobre los títulos (kicker) son una pegatina naranja con texto `--tinta`. Sobre fotos oscurecidas se usa `--naranja` tal cual.
 Sin degradados morados ni efectos cristal. Sin modo oscuro (la marca es luminosa).
 
 ## Tipografía
