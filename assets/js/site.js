@@ -149,7 +149,12 @@
         enlaces.forEach(function (a) {
           var on = a.getAttribute('href') === '#' + e.target.id;
           a.classList.toggle('is-here', on);
-          if (on) a.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+          if (on) {
+            /* solo desplaza la barra del submenú en horizontal, nunca la página */
+            var c = a.parentNode, l = a.offsetLeft - c.offsetLeft, r = l + a.offsetWidth;
+            if (l < c.scrollLeft) c.scrollLeft = l - 16;
+            else if (r > c.scrollLeft + c.clientWidth) c.scrollLeft = r - c.clientWidth + 16;
+          }
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
