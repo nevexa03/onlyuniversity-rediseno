@@ -25,7 +25,7 @@ tienen que entenderse en segundos.
 | `--wa` | `#25D366` | Solo WhatsApp, con texto `--tinta`. |
 | `--ok` / `--error` | `#1F7A4D` / `#C0392B` | Validación del formulario. |
 
-Reglas: texto blanco solo sobre `--tinta` o sobre fotos oscurecidas; sobre azul o naranja el texto es `--tinta`.
+Reglas: texto blanco solo sobre `--tinta` o sobre fotos oscurecidas; sobre azul o naranja el texto es `--tinta`. **Excepción decidida por la marca:** el título (H1) de las cabeceras azules de página va en blanco con una sombra suave, como en sus carteles (2,3:1, por debajo del mínimo AA de 3:1 para texto grande).
 
 Naranja en textos: las palabras destacadas de cada título van en `--naranja-g` sobre fondo claro y en etiqueta naranja (fondo `--naranja`, texto `--tinta`) sobre azul. Las etiquetas pequeñas sobre los títulos (kicker) son una pegatina naranja con texto `--tinta`. Sobre fotos oscurecidas se usa `--naranja` tal cual.
 Sin degradados morados ni efectos cristal. Sin modo oscuro (la marca es luminosa).

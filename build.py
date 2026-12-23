@@ -1033,7 +1033,7 @@ def build_post(p):
     desc = p['description'] or excerpt(p, 155)
     title = p['title'].replace(' - Only University', '') + ' | Only University'
     msg = '¡Hola Only University! Vengo del blog y quiero información sobre un viaje de fin de carrera.'
-    body = f'''<section class="phero phero--post"><div class="wrap phero__in">{crumbs(cr)}<h1>{esc(p['h1'])}</h1>
+    body = f'''<section class="phero phero--azul phero--post"><div class="wrap phero__in">{crumbs(cr)}<h1>{esc(p['h1'])}</h1>
  <p class="phero__sub"><time datetime="{p['published']}">{fecha(p['published'])}</time> · {mins(p)} min de lectura</p></div></section>
 <section class="sec post"><div class="wrap post__grid">
  <article class="prose">

@@ -364,7 +364,8 @@ span.review__dest{color:var(--gris)}
 body:not(.con-hero) .phero{padding-top:var(--s-8)}
 .phero h1{font-family:var(--f-display);font-weight:400;font-size:var(--t-1);line-height:1.02;max-width:20ch}
 .phero h1 span{color:var(--naranja-g)}
-.phero--azul h1 span{color:var(--tinta)}
+.phero--azul h1,.mini h1{color:#fff;text-shadow:0 2px 0 rgba(11,30,51,.22),0 6px 22px rgba(11,30,51,.22)}
+.phero--azul h1 span,.mini h1 span{color:var(--tinta);text-shadow:none}
 .phero__sub{font-size:var(--t-lead);max-width:52ch;margin:var(--s-4) 0 0}
 .phero--foto{color:#fff;min-height:min(72svh,640px);display:flex;align-items:flex-end;background:var(--tinta)}
 .phero__bg,.phero__bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -376,7 +377,6 @@ body:not(.con-hero) .phero{padding-top:var(--s-8)}
 
 .phero--azul::before{content:"";position:absolute;right:-60px;bottom:-40px;width:340px;height:340px;border-radius:50%;border:3px dashed rgba(255,255,255,.55);z-index:-1}
 .phero--bajo{padding-block:var(--s-7)}
-.phero--post{background:var(--crema)}
 .phero--post h1{font-family:var(--f-texto);font-weight:700;font-size:clamp(1.8rem,1.3rem + 2vw,2.8rem);line-height:1.15;max-width:28ch}
 .crumbs ol{display:flex;flex-wrap:wrap;gap:var(--s-2);font-size:.88rem;margin-bottom:var(--s-4)}
 .crumbs li+li::before{content:"/";margin-right:var(--s-2);opacity:.6}
