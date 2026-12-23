@@ -12,12 +12,12 @@ tienen que entenderse en segundos.
 
 | Token | Valor | Uso |
 |---|---|---|
-| `--azul` | `#2AB8EA` | Azul de marca. Fondos de sección, pegatinas, subrayados, iconos. **Nunca texto pequeño sobre blanco** (2,3:1). |
+| `--azul` | `#2AB8EA` | Azul de marca (el del logo). Fondos de sección: cifras, historia, Open Groups, pie. También pegatinas e iconos. **Nunca texto pequeño sobre blanco** (2,3:1). |
 | `--azul-t` | `#0A6A91` | Azul para texto y enlaces sobre blanco o crema (5,7:1). |
 | `--azul-claro` | `#E6F6FD` | Fondo suave de secciones alternas y chips. |
 | `--naranja` | `#F99914` | Naranja de marca: **acción principal** (botones), precios en pegatina, cinta de destinos. Siempre con texto `--tinta` encima (7,7:1). |
 | `--naranja-t` | `#A85300` | Naranja para texto sobre blanco o crema (5,1:1), solo acentos cortos. |
-| `--tinta` | `#0B1E33` | Texto principal y secciones oscuras (pie, banda de cifras). Sobre azul 7,3:1, sobre naranja 7,7:1. |
+| `--tinta` | `#0B1E33` | Texto principal y botones oscuros. No se usa como fondo de sección (las secciones de color van en azul de marca). Sobre azul 7,3:1, sobre naranja 7,7:1. |
 | `--gris` | `#4A5A6C` | Texto secundario (7:1). |
 | `--crema` | `#FFF8EC` | Fondo cálido alterno ("arena"). |
 | `--blanco` | `#FFFFFF` | Fondo base. |
@@ -65,7 +65,7 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - **Navegación:** barra blanca fija que se compacta al hacer scroll; menú de destinos con precio; en móvil, panel a pantalla completa.
 - **WhatsApp fijo:** botón verde abajo a la derecha con mensaje preparado según la página (destino, blog, general).
 - **Barra de reserva móvil:** en fichas de destino, barra inferior con "desde X €" + "Pedir presupuesto".
-- **Pie:** fondo `--tinta`, trazo de pincel azul, contacto, destinos y legales.
+- **Pie:** fondo `--azul` con texto `--tinta`; contacto, destinos y legales.
 
 ## Imágenes e iconos
 

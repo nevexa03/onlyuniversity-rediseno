@@ -797,7 +797,7 @@ def build_conocenos():
   <p>En todos los viajes firmamos un contrato con todas las condiciones, servicios y características del viaje, para que tengáis la tranquilidad de que todo queda por escrito.</p></div>
  <div class="polas polas--2"><figure class="pola pola--1">{img('2026_07_oficina-onlyuniversity.avif', 'Oficina de Only University', '(max-width:900px) 80vw, 460px')}</figure></div>
 </div></section>
-<section class="sec sec--tinta historia" aria-labelledby="hist">
+<section class="sec sec--azul historia" aria-labelledby="hist">
  <div class="wrap">{head('Cómo nació <span>Only University</span>', 'Nuestra historia, año a año, contada por su fundador.', hid='hist')}
  <ol class="hitos">{hitos}</ol></div>
 </section>
