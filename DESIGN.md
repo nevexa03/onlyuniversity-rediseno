@@ -25,7 +25,7 @@ tienen que entenderse en segundos.
 | `--wa` | `#25D366` | Solo WhatsApp, con texto `--tinta`. |
 | `--ok` / `--error` | `#1F7A4D` / `#C0392B` | Validación del formulario. |
 
-Reglas: texto blanco solo sobre `--tinta` o sobre fotos oscurecidas; sobre azul o naranja el texto es `--tinta`. **Excepción decidida por la marca:** el título (H1) de las cabeceras azules de página va en blanco con una sombra suave, como en sus carteles (2,3:1, por debajo del mínimo AA de 3:1 para texto grande).
+Reglas (decisión de la marca): **sobre el azul de marca todo el texto va en blanco** (cabecera, cabeceras de página, cifras, Open Groups, historia, pie, cajas azules), con una sombra suave en los titulares. Sobre naranja el texto es `--tinta`. Texto blanco también sobre `--tinta` y fotos oscurecidas. Nota: blanco sobre `--azul` da 2,3:1, por debajo del mínimo AA; la marca lo prefiere así.
 
 Naranja en textos: las palabras destacadas de cada título van en `--naranja-g` sobre fondo claro y en etiqueta naranja (fondo `--naranja`, texto `--tinta`) sobre azul. Las etiquetas pequeñas sobre los títulos (kicker) son una pegatina naranja con texto `--tinta`. Sobre fotos oscurecidas se usa `--naranja` tal cual.
 Sin degradados morados ni efectos cristal. Sin modo oscuro (la marca es luminosa).
@@ -69,8 +69,8 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - **WhatsApp fijo:** botón verde abajo a la derecha con mensaje preparado según la página (destino, blog, general).
 - **Barra de reserva móvil:** en fichas de destino, barra inferior con "desde X €" + "Pedir presupuesto".
 - **Logo:** rótulo vectorial `assets/img/logo-only-university-rotulo.svg` (sin círculo, con su contorno blanco). En la cabecera va sobre un círculo azul cortado por la esquina superior izquierda, con borde blanco, como en los carteles de la marca; se reduce al bajar y en móvil.
-- **Pie:** fondo `--azul` con texto `--tinta`; contacto, destinos y legales. Cierra con el rótulo gigante recto (`logo-only-university-rotulo-recto.svg`) a todo el ancho.
-- **Cabecera:** transparente sobre el vídeo o la foto de portada; en cuanto es sólida (al bajar o en páginas sin foto) es `--azul` con texto `--tinta`.
+- **Pie:** fondo `--azul` con texto blanco; contacto, destinos y legales. Cierra con el rótulo gigante recto (`logo-only-university-rotulo-recto.svg`) a todo el ancho.
+- **Cabecera:** transparente sobre el vídeo o la foto de portada; en cuanto es sólida (al bajar o en páginas sin foto) es `--azul` con texto blanco.
 
 ## Imágenes e iconos
 
