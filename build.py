@@ -429,7 +429,7 @@ def cta(title='¿Hablamos de <span>vuestro viaje?</span>', text='Cuéntanos dest
   {ui('avion-dibujo', '', 260, cls='cta__avion')}
   <h2 class="tit" id="cta-t">{title}</h2>
   <p>{text}</p>
-  <div class="btns btns--c"><a class="btn btn--tinta" href="{href}">Pedir presupuesto {ico('arrow')}</a>
+  <div class="btns btns--c"><a class="btn btn--naranja" href="{href}">Pedir presupuesto {ico('arrow')}</a>
    <a class="btn btn--wa" href="{wa(msg)}" target="_blank" rel="noopener">{ico('wa')} WhatsApp {S['phone']}</a></div>
  </div>
 </section>'''

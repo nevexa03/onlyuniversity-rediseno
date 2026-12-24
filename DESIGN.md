@@ -69,6 +69,7 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - **WhatsApp fijo:** botón verde abajo a la derecha con mensaje preparado según la página (destino, blog, general).
 - **Barra de reserva móvil:** en fichas de destino, barra inferior con "desde X €" + "Pedir presupuesto".
 - **Logo:** rótulo vectorial `assets/img/logo-only-university-rotulo.svg` (sin círculo, con su contorno blanco). En la cabecera va sobre un círculo azul cortado por la esquina superior izquierda, con borde blanco, como en los carteles de la marca; se reduce al bajar y en móvil.
+- **Llamada final («¿Hablamos de vuestro viaje?»):** fondo `--crema`, título tinta con etiqueta naranja, avión azul, botón «Pedir presupuesto» naranja y WhatsApp verde. Si la sección anterior también es crema, las separa una línea discontinua naranja.
 - **Pie:** fondo `--azul` con texto blanco; contacto, destinos y legales. Cierra con el logo original enderezado (`logo-only-university-recto.webp`, la ilustración real con su degradado gris y huecos transparentes), centrado a un máximo de 700 px y sombra suave.
 - **Cabecera:** transparente sobre el vídeo o la foto de portada; en cuanto es sólida (al bajar o en páginas sin foto) es `--azul` con texto blanco.
 

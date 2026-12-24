@@ -382,12 +382,13 @@ span.review__dest{color:var(--gris)}
 .faq__a p{margin:0}
 
 /* ---------- resaltado tipo etiqueta sobre azul o naranja (texto oscuro: DESIGN.md) */
-.cta .tit span{color:var(--tinta);background:#fff;padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
+.cta .tit span{color:var(--tinta);background:var(--naranja);padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
 .og .tit span,.sec--azul .tit span,.ftr__claim span,.phero--azul h1 span,.mini h1 span,.aside__tit span{color:var(--tinta);background:var(--naranja);padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone;line-height:1.3}
 
 /* ---------- llamada final */
-.cta{background:var(--naranja);color:var(--tinta);padding-block:clamp(72px,10vw,140px);position:relative;overflow:hidden}
+.cta{background:var(--crema);color:var(--tinta);padding-block:clamp(72px,10vw,140px);position:relative;overflow:hidden}
 .cta__in{text-align:center;position:relative}
+.sec--crema+.cta{border-top:2px dashed rgba(213,114,0,.45)}
 .cta .tit{font-size:var(--t-1);margin-bottom:var(--s-4)}
 
 .cta p{font-size:1.12rem;max-width:52ch;margin:0 auto var(--s-6)}
