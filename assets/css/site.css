@@ -338,6 +338,7 @@ body.con-hero .hdr:not(.is-solid) .burger span{background:#fff}
 .rail__btn:hover{background:var(--tinta);color:#fff}
 .rail__btn[disabled]{opacity:.35;pointer-events:none}
 .tira .shead{margin-bottom:var(--s-4)}
+.tira{overflow-x:clip}
 /* mesa de polaroids: sin JS es una tira con scroll; con JS, fotos esparcidas (ordenador) o mazo (móvil) */
 .mesa__fotos{display:flex;gap:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:var(--s-5) var(--s-2) var(--s-6)}
 .mesa__fotos::-webkit-scrollbar{display:none}
