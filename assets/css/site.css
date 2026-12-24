@@ -337,10 +337,32 @@ body.con-hero .hdr:not(.is-solid) .burger span{background:#fff}
 .rail__btn{width:52px;height:52px;border-radius:50%;border:2px solid var(--tinta);background:#fff;display:grid;place-items:center}
 .rail__btn:hover{background:var(--tinta);color:#fff}
 .rail__btn[disabled]{opacity:.35;pointer-events:none}
-.rail--tira .rail__track{padding-inline:max(var(--s-5),(100% - var(--ancho))/2);scroll-padding-inline:max(var(--s-5),(100% - var(--ancho))/2);padding-block:var(--s-6)}
-.rail--tira .pola{width:clamp(220px,24vw,320px)}
-.rail--tira .pola:nth-child(odd){transform:rotate(-3deg)}
-.rail--tira .pola:nth-child(even){transform:rotate(2.5deg) translateY(18px)}
+.tira .shead{margin-bottom:var(--s-4)}
+/* mesa de polaroids: sin JS es una tira con scroll; con JS, fotos esparcidas (ordenador) o mazo (móvil) */
+.mesa__fotos{display:flex;gap:var(--s-5);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:var(--s-5) var(--s-2) var(--s-6)}
+.mesa__fotos::-webkit-scrollbar{display:none}
+.mpola{flex:none;width:clamp(200px,20vw,250px);scroll-snap-align:start}
+.mpola__b{display:block;width:100%;padding:10px 10px 36px;margin:0;background:#fff;border:0;border-radius:6px;box-shadow:0 18px 38px -16px rgba(11,30,51,.5);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.mpola__b img{display:block;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:3px;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.mpola:nth-child(odd) .mpola__b{transform:rotate(-2.5deg)}
+.mpola:nth-child(even) .mpola__b{transform:rotate(2deg)}
+.mesa__ctrl{display:none}
+.mesa--activa .mesa__fotos{position:relative;display:block;overflow:visible;height:600px;padding:0;margin-top:var(--s-5)}
+.mesa--activa .mpola{position:absolute;left:0;top:0;transform:translate(var(--x,0),var(--y,0)) rotate(var(--r,0deg)) scale(var(--s,1));transition:transform .75s cubic-bezier(.2,1.25,.4,1),opacity .45s;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.mesa--activa .mpola .mpola__b{transform:none;cursor:inherit}
+.mesa--activa .mpola:hover .mpola__b{box-shadow:0 26px 44px -16px rgba(11,30,51,.55)}
+.mesa--activa:not(.is-vista) .mpola{opacity:0;transform:translate(var(--x,0),calc(var(--y,0px) - 280px)) rotate(calc(var(--r,0deg) * -3)) scale(1.2)}
+.mesa--activa.is-vista:not(.is-asentada) .mpola{transition-delay:calc(var(--i) * 110ms)}
+.mesa--activa .mpola.is-arrastre{transition:none;cursor:grabbing}
+.mesa--activa .mpola.is-arrastre .mpola__b{transform:scale(1.06);box-shadow:0 34px 56px -18px rgba(11,30,51,.6)}
+.mesa--activa .mpola.is-sin-trans{transition:none}
+.mesa--activa .mesa__ctrl{display:flex;align-items:center;justify-content:center;gap:var(--s-3) var(--s-5);flex-wrap:wrap;margin-top:var(--s-6);text-align:center}
+.mesa__pista{margin:0;font-size:.95rem;color:var(--gris)}
+.mesa__pista-mazo{display:none}
+.mesa--mazo .mesa__pista-mesa{display:none}
+.mesa--mazo .mesa__pista-mazo{display:inline}
+.mesa--mazo .mpola{width:min(78vw,300px);touch-action:pan-y}
+.mpola.is-lanzada{opacity:0}
 .tira{padding-bottom:calc(var(--sec) - 24px)}
 .tira .shead{margin-bottom:0}
 

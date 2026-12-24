@@ -89,3 +89,9 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - Una maleta naranja rueda por una pista punteada que une los números de los 4 pasos (horizontal en ordenador, vertical a la izquierda en tablet y móvil) y la va pintando de naranja con el scroll.
 - Cada paso empieza pendiente (borde discontinuo, número en blanco) y se completa al llegar la maleta: número en color con rebote y ✓ naranja. Al final aparece el sello «¡Maleta lista!».
 - El texto de los pasos pendientes mantiene el contraste completo. Sin JavaScript o con «reducir movimiento» se ven todos completos.
+
+## Así se vive un viaje Only (home)
+- Mesa de polaroids: al llegar, las 8 fotos caen una a una sobre la mesa, esparcidas y giradas.
+- Ordenador: se arrastran con el ratón, «Barajar fotos» las reparte de nuevo y un clic abre la foto en grande (visor común con flechas, Esc y deslizar).
+- Móvil (≤700 px): mazo de fotos; deslizar la de arriba a un lado la manda al fondo, «Siguiente foto» hace lo mismo y tocarla la abre en grande. El scroll vertical de la página no se bloquea.
+- Sin JavaScript: tira horizontal de polaroids con scroll.
