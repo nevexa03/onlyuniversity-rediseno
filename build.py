@@ -110,7 +110,6 @@ ICONS = {
     'next': _svg('<path d="m9 18 6-6-6-6"/>'),
     'menu': _svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
     'close': _svg('<path d="M6 6l12 12M18 6 6 18"/>'),
-    'shuffle': _svg('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>'),
     'check': _svg('<path d="m5 12.5 4.2 4.2L19 7"/>'),
     'lock': _svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     'plus': _svg('<path d="M12 5v14M5 12h14"/>'),
@@ -539,7 +538,7 @@ def build_home():
  <div class="wrap">{head('Así se vive <span>un viaje Only</span>', '', hid='tira-t')}
   <div class="mesa" data-mesa>
    <ul class="mesa__fotos" aria-label="Fotos de nuestros viajes">{tira}</ul>
-   <div class="mesa__ctrl"><button class="btn btn--naranja btn--sm mesa__barajar" type="button">{ico('shuffle')} <span>Barajar fotos</span></button>
+   <div class="mesa__ctrl"><button class="btn btn--naranja btn--sm mesa__barajar" type="button">Siguiente foto {ico('next')}</button>
     <p class="mesa__pista"><span class="mesa__pista-mesa">Arrastra las fotos por la mesa o toca una para verla en grande.</span><span class="mesa__pista-mazo">Desliza la foto a un lado para ver la siguiente o tócala para verla en grande.</span></p></div>
   </div>
  </div>

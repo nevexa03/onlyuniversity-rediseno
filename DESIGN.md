@@ -92,6 +92,12 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 
 ## Así se vive un viaje Only (home)
 - Mesa de polaroids: al llegar, las 8 fotos caen una a una sobre la mesa, esparcidas y giradas.
-- Ordenador: se arrastran con el ratón, «Barajar fotos» las reparte de nuevo y un clic abre la foto en grande (visor común con flechas, Esc y deslizar).
+- Ordenador: se arrastran con el ratón y un clic abre la foto en grande (visor común con flechas, Esc y deslizar). Sin botón de barajar.
 - Móvil (≤700 px): mazo de fotos; deslizar la de arriba a un lado la manda al fondo, «Siguiente foto» hace lo mismo y tocarla la abre en grande. El scroll vertical de la página no se bloquea.
 - Sin JavaScript: tira horizontal de polaroids con scroll.
+
+## Opiniones como historias (home, destinos, Cómo reservar, Conócenos)
+- Las reseñas de Google se ven como «historias»: caras con aro degradado naranja-azul (gris cuando ya se ha visto, más grande la actual) y una tarjeta grande con barras de progreso arriba.
+- Avanzan solas (más tiempo cuanto más larga es la reseña) y se paran al pasar el ratón por encima, al tener el foco dentro, con el botón de pausa o si la sección no está en pantalla. Flechas, toque en una cara o deslizar en móvil.
+- Ordenador: dos columnas (título y caras a la izquierda, tarjeta a la derecha). Hasta 900 px: una columna con las caras en fila deslizable.
+- Con «reducir movimiento» empiezan en pausa. Sin JavaScript: carril de tarjetas con flechas.
