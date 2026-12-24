@@ -167,6 +167,91 @@
     new IntersectionObserver(function (es) { barra.classList.toggle('is-on', !es[0].isIntersecting); }).observe(dhero);
   }
 
+  /* ---------- vuelo de ventajas: el avión recorre la ruta y desbloquea cada parada */
+  var vuelo = $('.vuelo');
+  if (vuelo && !quieto && 'requestAnimationFrame' in w) {
+    var NS = 'http://www.w3.org/2000/svg';
+    var ruta = $('.vuelo__ruta', vuelo), base = $('.vuelo__base', vuelo), hecho = $('.vuelo__hecho', vuelo),
+        gPuntos = $('.vuelo__puntos', vuelo), avion = $('.vuelo__avion', vuelo), paradas = $$('.vparada', vuelo),
+        cont = $('.vuelo__cont'), contN = cont && $('b', cont), salida = $('.vuelo__salida', vuelo), meta = $('.vuelo__mundo', vuelo);
+    var largo = 0, marcas = [], puntos = [], actual = 0, objetivo = 0, abiertas = 0, anim = 0;
+    var medir = function () {
+      var r = vuelo.getBoundingClientRect(), foco = w.innerHeight * .62;
+      objetivo = Math.max(0, Math.min(largo, (foco - r.top) / r.height * largo * 1.04));
+    };
+    var pintar = function () {
+      var p = base.getPointAtLength(actual), q = base.getPointAtLength(Math.min(largo, actual + 2)), b = base.getPointAtLength(Math.max(0, actual - 2));
+      var ang = Math.atan2(q.y - b.y, q.x - b.x) * 180 / Math.PI + 90;
+      avion.style.transform = 'translate(' + p.x + 'px,' + p.y + 'px) rotate(' + ang + 'deg)';
+      hecho.style.strokeDashoffset = largo - actual;
+      paradas.forEach(function (li, i) {
+        if (!li.classList.contains('is-on') && actual >= marcas[i] - 2) {
+          li.classList.add('is-on');
+          if (puntos[i]) puntos[i].classList.add('is-on');
+          abiertas++;
+          if (contN) contN.textContent = abiertas;
+          if (cont && abiertas === paradas.length) {
+            cont.classList.add('is-todas');
+            cont.textContent = '¡Las ' + abiertas + ' ventajas desbloqueadas!';
+          }
+        }
+      });
+      vuelo.classList.toggle('is-llegada', actual >= largo - 4);
+    };
+    var trazar = function () {
+      var r = vuelo.getBoundingClientRect(), movil = w.innerWidth <= 900, pts = [];
+      ruta.setAttribute('viewBox', '0 0 ' + r.width + ' ' + r.height);
+      var cx = movil ? 26 : r.width / 2, amp = movil ? 10 : Math.min(70, r.width * .07);
+      var s0 = salida.getBoundingClientRect();
+      pts.push([cx, s0.bottom - r.top + 34]);
+      paradas.forEach(function (li, i) {
+        var c = $('.vparada__card', li).getBoundingClientRect();
+        pts.push([cx + (i % 2 ? amp : -amp), c.top - r.top + c.height / 2]);
+      });
+      var m = meta.getBoundingClientRect();
+      pts.push([cx, m.top - r.top + m.height / 2]);
+      /* curva suave (Catmull-Rom a Bézier) */
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (var i = 0; i < pts.length - 1; i++) {
+        var p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
+             (p2[0] - (p3[0] - p1[0]) / 6) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6) + ' ' + p2[0] + ' ' + p2[1];
+      }
+      base.setAttribute('d', d);
+      hecho.setAttribute('d', d);
+      largo = base.getTotalLength();
+      hecho.style.strokeDasharray = largo;
+      /* longitud de la ruta al llegar a cada parada */
+      marcas = [];
+      var k = 1;
+      for (var l = 0; l <= largo && k < pts.length; l += 4) {
+        if (base.getPointAtLength(l).y >= pts[k][1] - 1) { marcas.push(l); k++; }
+      }
+      while (marcas.length < pts.length - 1) marcas.push(largo);
+      while (gPuntos.firstChild) gPuntos.removeChild(gPuntos.firstChild);
+      puntos = pts.slice(1, -1).map(function (p, i) {
+        var c = document.createElementNS(NS, 'circle');
+        c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 8);
+        if (paradas[i].classList.contains('is-on')) c.classList.add('is-on');
+        gPuntos.appendChild(c);
+        return c;
+      });
+      medir(); actual = objetivo; pintar();
+    };
+    var bucle = function () {
+      var dif = objetivo - actual;
+      actual += Math.abs(dif) < .5 ? dif : dif * .12;
+      pintar();
+      anim = Math.abs(objetivo - actual) > .5 ? requestAnimationFrame(bucle) : 0;
+    };
+    var alMover = function () { medir(); if (!anim) anim = requestAnimationFrame(bucle); };
+    vuelo.classList.add('vuelo--activo');
+    var arrancar = function () { trazar(); w.addEventListener('scroll', alMover, { passive: true }); };
+    if (document.readyState === 'complete') arrancar(); else w.addEventListener('load', arrancar);
+    var rz;
+    w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(trazar, 150); });
+  }
+
   /* ---------- WhatsApp fijo: saluda una vez */
   var waf = $('.wa-fijo');
   if (waf && !quieto) setTimeout(function () { waf.classList.add('is-saluda'); setTimeout(function () { waf.classList.remove('is-saluda'); }, 4000); }, 6000);

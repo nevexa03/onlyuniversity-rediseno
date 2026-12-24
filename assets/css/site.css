@@ -241,14 +241,51 @@ body.con-hero .hdr:not(.is-solid) .burger span{background:#fff}
 .polas--2 .pola:only-of-type{position:relative;width:88%;margin:var(--s-5) auto 0;inset:auto}
 
 /* ---------- ventajas */
-.ventajas__grid{display:grid;grid-template-columns:5fr 7fr;gap:clamp(40px,6vw,96px);align-items:center}
-.ventajas__list{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-6) var(--s-5)}
-.ventaja{display:flex;gap:var(--s-4)}
 .ventaja__i{flex:none;width:52px;height:52px;border-radius:16px;background:var(--azul-claro);color:var(--azul-t);display:grid;place-items:center;transform:rotate(-6deg)}
-.ventaja:nth-child(even) .ventaja__i{background:#FFEBD0;color:var(--naranja-t);transform:rotate(5deg)}
+.vparada:nth-child(even) .ventaja__i{background:#FFEBD0;color:var(--naranja-t);transform:rotate(5deg)}
 .ventaja__i .i{width:26px;height:26px}
-.ventaja h3{font-size:1.08rem;margin-bottom:var(--s-2)}
-.ventaja p{font-size:.94rem;color:var(--gris);margin:0}
+/* vuelo: el avión recorre la ruta y desbloquea cada ventaja */
+.vuelo__cont{display:table;margin:calc(-1 * var(--s-4)) auto var(--s-6);padding:.4em 1em;border-radius:999px;background:var(--azul-claro);color:var(--tinta);font-weight:600;font-size:.95rem}
+.vuelo__cont b{font-family:var(--f-display);font-weight:400;font-size:1.3em;color:var(--naranja-g)}
+.vuelo__cont.is-todas{background:var(--naranja);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.vuelo__cont.is-todas b{color:var(--tinta)}
+.vuelo{position:relative;max-width:1040px;margin-inline:auto;padding-block:var(--s-6) 0}
+.vuelo__salida{position:relative;z-index:1;display:table;margin:0 auto var(--s-6);font-family:var(--f-display);font-size:1.3rem;color:var(--azul-t);background:#fff;padding:0 .6em}
+.vuelo__ruta{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.vuelo__base{fill:none;stroke:var(--azul);stroke-width:3;stroke-dasharray:2 12;stroke-linecap:round;opacity:.7}
+.vuelo__hecho{fill:none;stroke:var(--naranja);stroke-width:5;stroke-linecap:round}
+.vuelo__puntos circle{fill:#fff;stroke:var(--azul);stroke-width:3;transition:fill .3s,stroke .3s,r .3s}
+.vuelo__puntos circle.is-on{fill:var(--naranja);stroke:#fff;r:11}
+.vuelo__avion{position:absolute;left:0;top:0;z-index:3;width:58px;height:58px;margin:-29px 0 0 -29px;pointer-events:none;will-change:transform;display:none}
+.vuelo--activo .vuelo__avion{display:block}
+.vuelo__avion svg{width:100%;height:100%;fill:var(--naranja);stroke:#fff;stroke-width:1.3;stroke-linejoin:round;filter:drop-shadow(0 8px 10px rgba(11,30,51,.35))}
+.vuelo__lista{position:relative;z-index:2;display:grid;gap:var(--s-5)}
+.vparada{width:44%}
+.vparada:nth-child(odd){margin-right:auto}
+.vparada:nth-child(even){margin-left:auto}
+.vparada+.vparada{margin-top:-90px}
+.vparada__card{position:relative;background:#fff;border-radius:var(--r-m);padding:var(--s-5);box-shadow:0 14px 34px -18px rgba(11,30,51,.45);border:2px solid transparent;transition:filter .5s,opacity .5s,transform .5s cubic-bezier(.2,1.5,.4,1),border-color .4s}
+.vparada__card .ventaja__i{margin-bottom:var(--s-3)}
+.vparada__n{position:absolute;top:var(--s-4);right:var(--s-5);font-family:var(--f-display);font-size:1.6rem;line-height:1;color:var(--naranja-g)}
+.vparada h3{font-size:1.1rem;margin-bottom:var(--s-2);padding-right:2.5em}
+.vparada p{font-size:.94rem;color:var(--gris);margin:0}
+.vparada__estado{position:absolute;left:-14px;top:-14px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;box-shadow:0 6px 14px -6px rgba(11,30,51,.6)}
+.vparada__estado .i{grid-area:1/1;width:20px;height:20px;transition:opacity .3s,transform .4s}
+.vparada__estado .i:last-child{opacity:0;transform:scale(.3) rotate(-90deg)}
+.vparada.is-on .vparada__estado{background:var(--naranja);color:var(--tinta);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.vparada.is-on .vparada__estado .i:first-child{opacity:0;transform:scale(.3)}
+.vparada.is-on .vparada__estado .i:last-child{opacity:1;transform:none}
+.vparada.is-on .vparada__card{border-color:var(--naranja)}
+.vuelo--activo .vparada:not(.is-on) .vparada__card{filter:grayscale(1) blur(3px);transform:scale(.95)}
+.vuelo--activo .vparada:not(.is-on) .vparada__estado{filter:none}
+.vuelo--activo .vparada.is-on .vparada__card{animation:desbloquea .6s cubic-bezier(.2,1.5,.4,1)}
+.vuelo__meta{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:var(--s-3);margin-top:var(--s-7);text-align:center}
+.vuelo__mundo{width:130px;transition:transform .6s cubic-bezier(.2,1.5,.4,1)}
+.vuelo__meta p{font-family:var(--f-display);font-size:clamp(1.55rem,1.2rem + 1vw,2rem);margin:0;background:#fff;padding:0 .4em}
+.vuelo__meta p span{color:var(--naranja-g)}
+.vuelo.is-llegada .vuelo__mundo{transform:scale(1.12) rotate(-8deg)}
+@keyframes pop{0%{transform:scale(.6)}100%{transform:scale(1)}}
+@keyframes desbloquea{0%{transform:scale(.92)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
 
 /* ---------- pasos */
 .pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-5);counter-reset:p;margin-bottom:var(--s-7);position:relative}
@@ -605,7 +642,7 @@ body:not(.con-hero) .phero{padding-top:var(--s-8)}
 @media (max-width:1100px){
   .cards{grid-template-columns:repeat(2,1fr)}
   .cards--3{grid-template-columns:repeat(3,1fr)}
-  .ventajas__grid,.intro__grid{grid-template-columns:1fr}
+  .intro__grid{grid-template-columns:1fr}
   .polas{max-width:560px;width:100%;margin-inline:auto}
   .pasos{grid-template-columns:repeat(2,1fr);row-gap:var(--s-8)}
   .ftr__grid{grid-template-columns:1fr 1fr}
@@ -657,7 +694,10 @@ body:not(.con-hero) .phero{padding-top:var(--s-8)}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*var(--s-5));padding-inline:var(--s-5)}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none}
-  .ventajas__list{grid-template-columns:1fr}
+  .vparada{width:auto;margin:0 0 0 52px!important}
+  .vparada+.vparada{margin-top:0!important}
+  .vuelo__salida{margin-left:0}
+  .vparada__estado{left:-12px;top:-12px;width:34px;height:34px}
   .polas{min-height:420px}
   .polas--2{min-height:400px}
   .pasos{grid-template-columns:1fr}

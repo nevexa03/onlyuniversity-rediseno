@@ -78,3 +78,8 @@ Secciones: `clamp(64px, 9vw, 128px)` arriba y abajo. Ancho de contenido 1240 px;
 - Dibujos de la marca (mundo, avión, flecha, pinceles, sello) como acentos, nunca como relleno.
 - Iconos: SVG de trazo 2px, redondeados, en línea (sin emoji).
 - Vídeo de portada con póster; versión vertical en móvil.
+
+## Vuelo de ventajas (home)
+- La sección «Por qué viajar con Only University» es una ruta de vuelo: un avión naranja baja con el scroll por una línea punteada azul que se va pintando de naranja.
+- Cada ventaja empieza bloqueada (candado, tarjeta en gris y desenfocada) y se desbloquea al paso del avión (check naranja, borde naranja, pequeño rebote). Contador «x/6 ventajas desbloqueadas».
+- Sin JavaScript o con «reducir movimiento» todas las ventajas se ven desbloqueadas y sin avión.

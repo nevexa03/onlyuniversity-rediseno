@@ -111,6 +111,7 @@ ICONS = {
     'menu': _svg('<path d="M4 7h16M4 12h16M4 17h16"/>'),
     'close': _svg('<path d="M6 6l12 12M18 6 6 18"/>'),
     'check': _svg('<path d="m5 12.5 4.2 4.2L19 7"/>'),
+    'lock': _svg('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),
     'plus': _svg('<path d="M12 5v14M5 12h14"/>'),
     'phone': _svg('<path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'),
     'mail': _svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'),
@@ -450,7 +451,9 @@ def build_home():
     set_path('')
     cards = ''.join(dcard(d, cls='dcard--xl' if i < 2 else '', sizes='(max-width:640px) 88vw, (max-width:1100px) 45vw, ' + ('600px' if i < 2 else '300px'))
                     for i, d in enumerate(D.DESTINOS))
-    vent = ''.join(f'<li class="ventaja"><span class="ventaja__i">{ico(VENTAJA_ICO[i])}</span><div><h3>{esc(t)}</h3><p>{esc(x)}</p></div></li>' for i, (t, x) in enumerate(D.VENTAJAS))
+    vent = ''.join(f'<li class="vparada"><div class="vparada__card"><span class="vparada__n" aria-hidden="true">{i + 1:02d}</span><span class="ventaja__i">{ico(VENTAJA_ICO[i])}</span>'
+                   f'<h3>{esc(t)}</h3><p>{esc(x)}</p><span class="vparada__estado" aria-hidden="true">{ico("lock")}{ico("check")}</span></div></li>'
+                   for i, (t, x) in enumerate(D.VENTAJAS))
     polas = ''.join(f'<figure class="pola pola--{i + 1}">{img(k, a, "(max-width:900px) 60vw, 340px")}</figure>' for i, (k, a) in enumerate(zip(
         D.VENTAJAS_FOTOS, ['Universitarios en una playa del Caribe', 'Fiesta universitaria en la piscina del hotel', 'Amigas en el agua cristalina del Caribe'])))
     tira = ''.join(f'<figure class="pola">{img(k, "Universitarios en su viaje de fin de carrera con Only University", "(max-width:640px) 70vw, 320px")}</figure>' for k in D.TIRA_FOTOS)
@@ -494,10 +497,16 @@ def build_home():
 </section>
 
 <section class="sec ventajas" aria-labelledby="ventajas-t">
- <div class="wrap ventajas__grid">
-  <div class="polas">{polas}{ui('mundo-dibujo', '', 150, cls='polas__mundo')}</div>
-  <div>{head('Por qué viajar con <span>Only University</span>', 'No vendemos catálogos: organizamos el viaje con vosotros, de principio a fin.', kicker='Ventajas', hid='ventajas-t')}
-   <ul class="ventajas__list">{vent}</ul></div>
+ <div class="wrap">
+  {head('Por qué viajar con <span>Only University</span>', 'No vendemos catálogos: organizamos el viaje con vosotros, de principio a fin. Baja y despega: el avión va desbloqueando cada ventaja.', kicker='Ventajas', hid='ventajas-t', center=True)}
+  <p class="vuelo__cont" aria-hidden="true"><b>0</b>/{len(D.VENTAJAS)} ventajas desbloqueadas</p>
+  <div class="vuelo">
+   <p class="vuelo__salida" aria-hidden="true">Despegue</p>
+   <svg class="vuelo__ruta" aria-hidden="true" focusable="false"><path class="vuelo__base"/><path class="vuelo__hecho"/><g class="vuelo__puntos"></g></svg>
+   <div class="vuelo__avion" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1.5c.95 0 1.6.95 1.6 2.1v5.3l7.9 4.5v2.3l-7.9-2.3v4.7l2.1 1.6v1.6L12 20.3l-3.7 1v-1.6l2.1-1.6v-4.7l-7.9 2.3v-2.3l7.9-4.5V3.6c0-1.15.65-2.1 1.6-2.1z"/></svg></div>
+   <ol class="vuelo__lista">{vent}</ol>
+   <div class="vuelo__meta">{ui('mundo-dibujo', '', 150, cls='vuelo__mundo')}<p>¡Destino: <span>el mejor viaje de vuestra vida</span>!</p></div>
+  </div>
  </div>
 </section>
 
