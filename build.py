@@ -213,7 +213,7 @@ def footer(wa_msg):
    <p class="ftr__note">Atendemos a grupos de todas las universidades de España.</p>
   </div>
  </div>
- <div class="wrap ftr__gigante"><img src="{L('assets/img/logo-only-university-rotulo-recto.svg')}" width="635" height="228" alt="Only University" loading="lazy" decoding="async"></div>
+ <div class="wrap ftr__gigante"><img src="{L('assets/img/logo-only-university-recto.webp')}" width="633" height="226" alt="Only University" loading="lazy" decoding="async"></div>
  <div class="ftr__bottom"><div class="wrap">
   <span>© {YEAR} Only University · {S['company']} · Agencia de viajes con licencia {S['licence']}</span>
   <span class="ftr__legal"><a href="{L('aviso-legal/')}">Aviso legal</a><a href="{L('politica-privacidad/')}">Privacidad</a><a href="{L('politica-de-cookies/')}">Cookies</a></span>
@@ -439,8 +439,13 @@ def pasos(short=True):
     out = ''
     for i, (t, x) in enumerate(D.PASOS):
         txt = (x.split('. ')[0].rstrip('.') + '.') if short else x
-        out += f'<li class="paso"><span class="paso__n" aria-hidden="true">{i + 1}</span><h3>{esc(t)}</h3><p>{esc(txt)}</p></li>'
-    return f'<ol class="pasos">{out}</ol>'
+        out += f'<li class="paso"><span class="paso__n" aria-hidden="true">{i + 1}</span><span class="paso__ok" aria-hidden="true">{ico("check")}</span><h3>{esc(t)}</h3><p>{esc(txt)}</p></li>'
+    maleta = ('<svg viewBox="0 0 46 50"><path d="M17 12V7a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v5" fill="none" stroke="#0B1E33" stroke-width="3"/>'
+              '<rect x="6" y="12" width="34" height="30" rx="6" fill="#F99914" stroke="#0B1E33" stroke-width="2.5"/>'
+              '<path d="M16 13v28M30 13v28" stroke="#0B1E33" stroke-width="2.5"/><rect x="18.5" y="22" width="9" height="7" rx="2" fill="#2AB8EA"/>'
+              '<circle cx="14" cy="45" r="3.5" fill="#0B1E33"/><circle cx="32" cy="45" r="3.5" fill="#0B1E33"/></svg>')
+    return (f'<div class="pasosv"><ol class="pasos">{out}</ol><span class="pasos__pista" aria-hidden="true"><i></i></span>'
+            f'<span class="pasos__maleta" aria-hidden="true">{maleta}</span><p class="pasos__sello" aria-hidden="true">¡Maleta lista!</p></div>')
 
 
 # ------------------------------------------------------------------ INICIO
@@ -1119,7 +1124,7 @@ def write():
 
 
 def limpiar():
-    keep = USED | {'logo-only-university.webp', 'logo-only-university-rotulo.svg', 'logo-only-university-rotulo-recto.svg'}
+    keep = USED | {'logo-only-university.webp', 'logo-only-university-rotulo.svg', 'logo-only-university-recto.webp'}
     d = os.path.join(ROOT, 'assets', 'img')
     gone = [f for f in os.listdir(d) if f.endswith('.webp') and f not in keep]
     for f in gone:

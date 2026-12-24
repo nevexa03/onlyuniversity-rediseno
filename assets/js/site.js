@@ -252,6 +252,63 @@
     w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(trazar, 150); });
   }
 
+  /* ---------- pasos: una maleta recorre los pasos y los va completando */
+  if (!quieto && 'requestAnimationFrame' in w) $$('.pasosv').forEach(function (cont) {
+    var lista = $('.pasos', cont), pasosL = $$('.paso', cont), nums = $$('.paso__n', cont),
+        pista = $('.pasos__pista', cont), relleno = $('i', pista), maleta = $('.pasos__maleta', cont);
+    var vertical = false, ini = [0, 0], fin = [0, 0], umbrales = [], actual = 0, objetivo = 0, anim = 0, parado = 0;
+    var centro = function (el, r) {
+      var b = el.getBoundingClientRect();
+      return [b.left - r.left + b.width / 2, b.top - r.top + b.height / 2];
+    };
+    var medir = function () {
+      var r = lista.getBoundingClientRect(), vh = w.innerHeight, p;
+      if (vertical) p = (vh * .62 - r.top) / r.height;
+      else p = (vh * .88 - r.top) / (vh * .5);
+      objetivo = Math.max(0, Math.min(1, p));
+    };
+    var pintar = function () {
+      var x = ini[0] + (fin[0] - ini[0]) * actual, y = ini[1] + (fin[1] - ini[1]) * actual;
+      maleta.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+      relleno.style.transform = (vertical ? 'scaleY(' : 'scaleX(') + actual + ')';
+      pasosL.forEach(function (li, i) {
+        li.classList.toggle('is-on', actual >= Math.max(.02, umbrales[i] - .005));
+      });
+      cont.classList.toggle('is-lista', actual >= .995);
+    };
+    var colocar = function () {
+      vertical = w.innerWidth <= 1100;
+      cont.classList.add('is-midiendo');
+      var r = cont.getBoundingClientRect();
+      var cs = nums.map(function (el) { return centro(el, r); });
+      cont.classList.remove('is-midiendo');
+      ini = cs[0];
+      var ult = cs[cs.length - 1];
+      /* la maleta termina justo después del último número, sin taparlo */
+      fin = vertical ? [ult[0], ult[1] + 46] : [ult[0] + 50, ult[1]];
+      var eje = vertical ? 1 : 0, total = fin[eje] - ini[eje];
+      umbrales = cs.map(function (c) { return (c[eje] - ini[eje]) / total; });
+      if (vertical) { pista.style.cssText = 'left:' + (ini[0] - 2) + 'px;top:' + ini[1] + 'px;height:' + (fin[1] - ini[1]) + 'px'; }
+      else { pista.style.cssText = 'left:' + ini[0] + 'px;top:' + (ini[1] - 2) + 'px;width:' + (fin[0] - ini[0]) + 'px'; }
+      medir(); actual = objetivo; pintar();
+    };
+    var bucle = function () {
+      var dif = objetivo - actual;
+      actual += Math.abs(dif) < .002 ? dif : dif * .1;
+      pintar();
+      maleta.classList.add('is-rueda');
+      clearTimeout(parado); parado = setTimeout(function () { maleta.classList.remove('is-rueda'); }, 160);
+      anim = Math.abs(objetivo - actual) > .001 ? requestAnimationFrame(bucle) : 0;
+    };
+    cont.classList.add('pasosv--activo');
+    var arrancar = function () {
+      colocar();
+      w.addEventListener('scroll', function () { medir(); if (!anim) anim = requestAnimationFrame(bucle); }, { passive: true });
+    };
+    if (d.readyState === 'complete') arrancar(); else w.addEventListener('load', arrancar);
+    var rz; w.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(colocar, 150); });
+  });
+
   /* ---------- WhatsApp fijo: saluda una vez */
   var waf = $('.wa-fijo');
   if (waf && !quieto) setTimeout(function () { waf.classList.add('is-saluda'); setTimeout(function () { waf.classList.remove('is-saluda'); }, 4000); }, 6000);
